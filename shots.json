@@ -1,0 +1,6 @@
+[
+  { "name": "01-flight.png", "query": "?demo=fly" },
+  { "name": "02-ring.png", "query": "?demo=ring" },
+  { "name": "03-menu.png", "query": "" },
+  { "name": "04-landed.png", "query": "?demo=landed" }
+]

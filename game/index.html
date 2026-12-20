@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dawn Runway — a flight game</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="wrap">
+  <canvas id="game" width="1280" height="800"></canvas>
+
+  <div id="hud" class="hidden">
+    <div class="hud-box" id="hud-left">
+      <div class="hud-row"><span>ALT</span><b id="hud-alt">0</b><i>ft</i></div>
+      <div class="hud-row"><span>SPD</span><b id="hud-spd">0</b><i>kt</i></div>
+      <div class="hud-row"><span>HDG</span><b id="hud-hdg">000°</b><i></i></div>
+      <div class="hud-row"><span>FUEL</span><b id="hud-fuel">100</b><i>%</i></div>
+    </div>
+    <div class="hud-box" id="hud-right">
+      <div class="hud-row"><span>SCORE</span><b id="hud-score">0</b><i></i></div>
+      <div class="hud-row"><span>RINGS</span><b id="hud-rings">0 / 5</b><i></i></div>
+      <div class="hud-row"><span>TIME</span><b id="hud-time">3:00</b><i></i></div>
+    </div>
+    <div id="compass"><div id="compass-strip"></div><div id="compass-needle">▲</div></div>
+    <div id="instruments">
+      <canvas id="horizon" width="150" height="150"></canvas>
+      <div id="throttle"><div id="throttle-fill"></div><label>THR</label></div>
+    </div>
+    <div id="toast"></div>
+    <div id="ring-banner" class="hidden">RING CLEARED +100</div>
+  </div>
+
+  <div id="menu" class="overlay">
+    <h1>DAWN RUNWAY</h1>
+    <p class="tag">A sunrise courier flight over the valley</p>
+    <div class="brief">
+      <p>Fly through all <b>5 golden rings</b>, then land on the runway
+      before your fuel runs out. Watch the terrain — the valley floor
+      rises into hills, and the river is not a runway.</p>
+      <ul>
+        <li><b>W / ↑</b> throttle up &nbsp;·&nbsp; <b>S / ↓</b> throttle down</li>
+        <li><b>A / ←</b> bank left &nbsp;·&nbsp; <b>D / →</b> bank right</li>
+        <li><b>Mouse</b> steer &nbsp;·&nbsp; <b>P</b> pause &nbsp;·&nbsp; <b>R</b> restart</li>
+      </ul>
+    </div>
+    <button id="start-btn">TAKE OFF ▶</button>
+    <p class="fine">Offline · no downloads · keyboard + mouse · original game</p>
+  </div>
+
+  <div id="pause-menu" class="overlay hidden">
+    <h1>PAUSED</h1>
+    <p class="tag">The valley waits. Your fuel does not.</p>
+    <button id="resume-btn">RESUME ▶</button>
+    <button id="restart-btn-2" class="ghost">RESTART</button>
+  </div>
+
+  <div id="end-menu" class="overlay hidden">
+    <h1 id="end-title">LANDED</h1>
+    <p class="tag" id="end-sub"></p>
+    <div class="brief" id="end-stats"></div>
+    <button id="restart-btn">FLY AGAIN ▶</button>
+  </div>
+</div>
+<script src="game.js"></script>
+</body>
+</html>

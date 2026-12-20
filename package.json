@@ -1,0 +1,10 @@
+{
+  "name": "dawn-runway",
+  "type": "module",
+  "private": true,
+  "devDependencies": {
+    "@napi-rs/canvas": "^1.2.1",
+    "canvas": "^3.2.5",
+    "jsdom": "^31.3.0"
+  }
+}
